@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient, type Session } from "@supabase/supabase-js";
 import {
   Users, CalendarDays, Globe2, Briefcase, Gauge, Bot, Newspaper, LogOut, RefreshCw, Download,
-  Search, MessageCircle, Phone, Mail, Check, Trash2, Loader2, Lock, Eye, EyeOff, Plus, X, ImagePlus, Images, Megaphone,
+  Search, MessageCircle, Phone, Mail, Check, Trash2, Loader2, Lock, Eye, EyeOff, Plus, X, ImagePlus, Images, Megaphone, Pencil,
 } from "lucide-react";
 
 // Same public Supabase project as the site. Data is protected by RLS:
@@ -130,10 +130,14 @@ async function uploadImage(file: File): Promise<string> {
   return supabase.storage.from("media").getPublicUrl(path).data.publicUrl;
 }
 
-function AddModal({ tab, label, onClose, onSaved }: { tab: TabKey; label: string; onClose: () => void; onSaved: (row: Row) => void }) {
+function AddModal({ tab, label, onClose, onSaved, row }: { tab: TabKey; label: string; onClose: () => void; onSaved: (row: Row) => void; row?: Row }) {
   const fields = FIELDS[tab]!;
   const init: Record<string, unknown> = {};
-  fields.forEach((f) => { init[f.k] = f.t === "images" ? [] : f.def ?? (f.t === "checkbox" ? false : ""); });
+  fields.forEach((f) => {
+    const cur = row?.[f.k];
+    if (row && cur !== undefined && cur !== null) init[f.k] = f.t === "date" ? String(cur).slice(0, 10) : f.t === "number" || f.k === "duration" ? String(cur) : cur;
+    else init[f.k] = f.t === "images" ? [] : row && f.t === "checkbox" ? false : f.def ?? (f.t === "checkbox" ? false : "");
+  });
   const [v, setV] = useState<Record<string, unknown>>(init);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -165,7 +169,9 @@ function AddModal({ tab, label, onClose, onSaved }: { tab: TabKey; label: string
       else if (f.t === "number") payload[f.k] = Number(x || 0);
       else payload[f.k] = typeof x === "string" ? (x.trim() || null) : x ?? null;
     });
-    const { data, error } = await supabase.from(table).insert(payload).select("*").single();
+    const { data, error } = row
+      ? await supabase.from(table).update(payload).eq("id", row.id).select("*").single()
+      : await supabase.from(table).insert(payload).select("*").single();
     setBusy(false);
     if (error) { setError(error.message); return; }
     onSaved(data as Row);
@@ -206,7 +212,7 @@ function AddModal({ tab, label, onClose, onSaved }: { tab: TabKey; label: string
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" onClick={onClose}>
       <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-cream p-6 shadow-2xl">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold">Ajouter — {label}</h2>
+          <h2 className="font-display text-xl font-bold">{row ? "Modifier" : "Ajouter"} — {label}</h2>
           <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full bg-white"><X size={16} /></button>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -485,6 +491,8 @@ function Dashboard({ email }: { email: string }) {
   const [onlyPending, setOnlyPending] = useState(false);
   const [adding, setAdding] = useState(false);
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [editing, setEditing] = useState<Row | null>(null);
+  useEffect(() => { setEditing(null); }, [tab]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -677,6 +685,7 @@ function Dashboard({ email }: { email: string }) {
                         {typeof r.phone === "string" && r.phone && <a href={`tel:${r.phone}`} className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white" title="Appeler"><Phone size={14} /></a>}
                         {mail && <a href={`mailto:${mail}`} className="grid h-8 w-8 place-items-center rounded-full bg-soft" title="E-mail"><Mail size={14} /></a>}
                         {tab === "bookings" && r.status !== "confirmed" && <button onClick={() => update(r.id, { status: "confirmed" })} className="grid h-8 w-8 place-items-center rounded-full bg-emerald-100 text-emerald-800" title="Confirmer"><Check size={14} /></button>}
+                        {FIELDS[tab] && <button onClick={() => setEditing(r)} className="grid h-8 w-8 place-items-center rounded-full bg-amber-50 text-amber-700" title="Modifier"><Pencil size={14} /></button>}
                         {canDelete && <button onClick={() => remove(r.id)} className="grid h-8 w-8 place-items-center rounded-full bg-red-50 text-red-600" title="Supprimer"><Trash2 size={14} /></button>}
                       </div>
                     </td>
@@ -686,6 +695,10 @@ function Dashboard({ email }: { email: string }) {
             </tbody>
           </table>
         </div>
+        {editing && FIELDS[tab] && (
+          <AddModal key={editing.id} tab={tab} label={conf.label} row={editing} onClose={() => setEditing(null)}
+            onSaved={(row) => { setData((d) => ({ ...d, [tab]: (d[tab] || []).map((x) => (x.id === row.id ? row : x)) })); setEditing(null); }} />
+        )}
         {adding && tab === "news" && (
           <NewsModal onClose={() => setAdding(false)}
             onSaved={(row) => { setData((d) => ({ ...d, news: [row, ...(d.news || [])] })); setAdding(false); }} />
