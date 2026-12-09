@@ -80,7 +80,7 @@ export async function GET(req: Request) {
   }
   const key = process.env.GEMINI_API_KEY;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ejzixksomjkrzhnvfwif.supabase.co";
+  const sbUrl = "https://tussqnweiyhxusudhbrm.supabase.co";
   if (!key || !serviceKey) {
     return NextResponse.json({ error: "missing GEMINI_API_KEY or SUPABASE_SERVICE_ROLE_KEY" }, { status: 500 });
   }

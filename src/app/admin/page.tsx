@@ -9,8 +9,8 @@ import {
 // Same public Supabase project as the site. Data is protected by RLS:
 // only signed-in users whose e-mail is in admin_emails can read it.
 const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ejzixksomjkrzhnvfwif.supabase.co",
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_DgNQiB04xrJa7q2LV1diuA_bn7_B853",
+  "https://tussqnweiyhxusudhbrm.supabase.co",
+  "sb_publishable_lQbaxEDCONNT4earmFZ3cg_Squ1nz0c",
   { auth: { persistSession: true, storageKey: "ds-admin" } },
 );
 

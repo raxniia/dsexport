@@ -4,8 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 // Admin-only: translates a news title + text into FR / AR / EN with Gemini.
 export const runtime = "nodejs";
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ejzixksomjkrzhnvfwif.supabase.co";
-const SB_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_DgNQiB04xrJa7q2LV1diuA_bn7_B853";
+const SB_URL = "https://tussqnweiyhxusudhbrm.supabase.co";
+const SB_ANON = "sb_publishable_lQbaxEDCONNT4earmFZ3cg_Squ1nz0c";
 
 export async function POST(req: Request) {
   const auth = req.headers.get("authorization") || "";
