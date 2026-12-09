@@ -523,6 +523,20 @@ function Dashboard({ email }: { email: string }) {
   };
   const [err, setErr] = useState("");
   const alertMsg = (m: string) => { setErr(m); setTimeout(() => setErr(""), 5000); };
+  const [fetching, setFetching] = useState(false);
+  const [fetchMsg, setFetchMsg] = useState("");
+  const fetchNews = async () => {
+    setFetching(true); setFetchMsg("Recherche des actualités officielles sur Google avec Gemini… (jusqu’à 1–2 min)");
+    try {
+      const { data: s } = await supabase.auth.getSession();
+      const r = await fetch("/api/cron/news", { method: "POST", headers: { authorization: `Bearer ${s.session?.access_token || ""}` } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) setFetchMsg("⚠ " + (j.error || (j.errors || []).join(" | ") || `Erreur ${r.status}`));
+      else setFetchMsg(j.inserted ? `✔ ${j.inserted} nouvelle(s) actualité(s) ajoutée(s), dont ${j.official} de sources officielles.` : "Aucune nouvelle actualité trouvée pour le moment (ou déjà publiées).");
+      load();
+    } catch (e) { setFetchMsg("⚠ " + (e as Error).message); }
+    setFetching(false);
+  };
 
   const exportCSV = () => {
     const blob = new Blob([toCSV(rows, conf.cols)], { type: "text/csv;charset=utf-8" });
@@ -566,6 +580,7 @@ function Dashboard({ email }: { email: string }) {
           </div>
         )}
         {err && <div className="mb-4 rounded-2xl bg-red-50 p-3 text-sm text-red-700">{err}</div>}
+        {fetchMsg && tab === "news" && <div className="mb-4 rounded-2xl bg-white p-3 text-sm ring-1 ring-ink/10">{fetchMsg}</div>}
 
         {/* stat cards */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-9">
@@ -601,6 +616,11 @@ function Dashboard({ email }: { email: string }) {
           )}
           <button onClick={exportCSV} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-ink/10 hover:ring-brand"><Download size={15} />Excel (CSV)</button>
           {FIELDS[tab] && (
+            {tab === "news" && (
+              <button onClick={fetchNews} disabled={fetching} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-bold text-gold-light shadow disabled:opacity-60">
+                {fetching ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}News officielles (Google)
+              </button>
+            )}
             <button onClick={() => setAdding(true)} className="inline-flex items-center gap-1.5 rounded-full gold-bg px-4 py-2 text-sm font-bold text-ink shadow"><Plus size={16} />Ajouter</button>
           )}
         </div>
