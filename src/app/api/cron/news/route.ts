@@ -136,7 +136,7 @@ export async function GET(req: Request) {
     rows.push({
       bulletin_date: today,
       published_at: pub > today ? today : pub,
-      organisme: clip(it.organisme || it.source_label || "Commerce extérieur", 120),
+      organisme: clip(it.organisme || it.source_label || "Commerce extérieur", 80),
       category,
       title_fr: clip(it.title_fr, 200), title_ar: clip(it.title_ar, 200), title_en: clip(it.title_en || it.title_fr, 200),
       summary_fr: clip(it.summary_fr, 400), summary_ar: clip(it.summary_ar, 400), summary_en: clip(it.summary_en || it.summary_fr, 400),

@@ -88,7 +88,9 @@ export function Bulletin() {
                         <li key={n.id} className="rounded-2xl bg-white p-4 ring-1 ring-ink/5">
                           <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                             <span className="rounded-full bg-ink px-2.5 py-1 text-gold-light">{orgName(n.organisme, lang)}</span>
-                            {n.is_official ? (
+                            {n.source_label === "DS EXPORT" ? (
+                              <span className="inline-flex items-center gap-1 rounded-full gold-bg px-2.5 py-1 text-ink">★ {t.bulletin.exclusive}</span>
+                            ) : n.is_official ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700"><BadgeCheck size={12} />{t.bulletin.official}</span>
                             ) : (
                               <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-muted"><Newspaper size={12} />{t.bulletin.press}</span>
@@ -97,9 +99,9 @@ export function Bulletin() {
                           </div>
                           <p className="mt-2 font-display font-semibold leading-snug">{pick(n, "title")}</p>
                           {pick(n, "summary") && <p className="mt-1.5 text-sm leading-relaxed text-ink/75">{pick(n, "summary")}</p>}
-                          <a href={n.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-dark hover:underline">
+                          {!n.url.includes("dsexport.vercel.app") && <a href={n.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-dark hover:underline">
                             {t.bulletin.read} — {n.source_label} <ExternalLink size={12} />
-                          </a>
+                          </a>}
                         </li>
                       ))}
                     </ul>

@@ -229,6 +229,140 @@ function AddModal({ tab, label, onClose, onSaved }: { tab: TabKey; label: string
   );
 }
 
+const SITE_NEWS_URL = "https://dsexport.vercel.app/#bulletin";
+const NEWS_UI = {
+  ar: { h: "إضافة خبر أو معلومة تصدير", lang: "لغة الكتابة", title: "العنوان", text: "نص الخبر / المعلومة", cat: "القسم", org: "الجهة المعنية", link: "رابط المصدر (اختياري)", date: "التاريخ", tr: "ترجمة تلقائية", trs: "الترجمات (راجعها قبل النشر)", pub: "نشر الآن على الموقع", save: "نشر", cancel: "إلغاء", hint: "يكفي أن تكتب بلغة واحدة: الترجمة إلى اللغتين الأخريين تتم تلقائياً عند النشر.", excl: "سيظهر الخبر بعلامة «حصري DS EXPORT» إن لم تضع رابط مصدر." },
+  fr: { h: "Ajouter une actualité / info export", lang: "Langue de rédaction", title: "Titre", text: "Texte de l’information", cat: "Rubrique", org: "Organisme concerné", link: "Lien de la source (optionnel)", date: "Date", tr: "Traduire automatiquement", trs: "Traductions (vérifiez avant de publier)", pub: "Publier maintenant sur le site", save: "Publier", cancel: "Annuler", hint: "Écrivez dans une seule langue : la traduction dans les deux autres se fait automatiquement à la publication.", excl: "Sans lien de source, l’info apparaît avec le badge « Exclusif DS EXPORT »." },
+};
+const NEWS_CATS: [string, string, string][] = [
+  ["loi", "⚖️ قوانين وتنظيمات", "⚖️ Lois et réglementation"],
+  ["procedure", "📋 إجراءات ووثائق", "📋 Procédures et documents"],
+  ["institution", "🏛️ هيئات ومؤسسات", "🏛️ Organismes"],
+  ["marche", "📊 أرقام وأسواق", "📊 Chiffres et marchés"],
+  ["evenement", "📅 معارض وفعاليات", "📅 Salons et événements"],
+  ["operation", "🚢 عمليات تصدير", "🚢 Opérations d’export"],
+  ["actualite", "📰 خبر عام", "📰 Actualité"],
+];
+
+function NewsModal({ onClose, onSaved }: { onClose: () => void; onSaved: (row: Row) => void }) {
+  const [lang, setLang] = useState<"ar" | "fr" | "en">("ar");
+  const ui = lang === "ar" ? NEWS_UI.ar : NEWS_UI.fr;
+  const [title, setTitle] = useState("");
+  const [text, setText] = useState("");
+  const [category, setCategory] = useState("actualite");
+  const [organisme, setOrganisme] = useState("DS EXPORT");
+  const [url, setUrl] = useState("");
+  const [date, setDate] = useState(today());
+  const [published, setPublished] = useState(true);
+  const [tr, setTr] = useState<Record<string, string> | null>(null);
+  const [busy, setBusy] = useState<"" | "tr" | "save">("");
+  const [error, setError] = useState("");
+
+  const translate = async (): Promise<Record<string, string> | null> => {
+    setBusy("tr"); setError("");
+    try {
+      const { data: s } = await supabase.auth.getSession();
+      const r = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${s.session?.access_token || ""}` },
+        body: JSON.stringify({ title, text }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "erreur");
+      const out: Record<string, string> = {};
+      for (const k of ["title_fr", "title_ar", "title_en", "summary_fr", "summary_ar", "summary_en"]) out[k] = String(j[k] || "");
+      out[`title_${lang}`] = title; if (text) out[`summary_${lang}`] = text;
+      setTr(out);
+      return out;
+    } catch (e) {
+      setError((lang === "ar" ? "تعذّرت الترجمة التلقائية: " : "Traduction impossible : ") + (e as Error).message);
+      return null;
+    } finally { setBusy(""); }
+  };
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim()) return;
+    let t = tr;
+    if (!t) t = await translate();
+    // Without translation, keep the original text in every language.
+    const g = (k: string, fallback: string) => (t?.[k] || "").trim() || fallback;
+    setBusy("save"); setError("");
+    const link = url.trim();
+    const host = (() => { try { return new URL(link).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+    const payload = {
+      bulletin_date: date, published_at: date, category,
+      organisme: (organisme.trim() || "DS EXPORT").slice(0, 80),
+      title_fr: g("title_fr", title).slice(0, 300), title_ar: g("title_ar", title).slice(0, 300), title_en: g("title_en", title).slice(0, 300),
+      summary_fr: g("summary_fr", text) || null, summary_ar: g("summary_ar", text) || null, summary_en: g("summary_en", text) || null,
+      source_label: link ? (host || "Source").slice(0, 120) : "DS EXPORT",
+      url: /^https:\/\//.test(link) ? link : SITE_NEWS_URL,
+      is_official: /(^|\.)(gov\.dz|aps\.dz|joradp\.dz|bank-of-algeria\.dz|algex\.dz|caci\.dz|cagex\.dz|safex\.dz)$/i.test(host),
+      published,
+    };
+    if (link && !/^https:\/\//.test(link)) { setBusy(""); setError(lang === "ar" ? "الرابط يجب أن يبدأ بـ https://" : "Le lien doit commencer par https://"); return; }
+    const { data, error } = await supabase.from("trade_news").insert(payload).select("*").single();
+    setBusy("");
+    if (error) { setError(error.message); return; }
+    onSaved(data as Row);
+  };
+
+  const L = (s: string, el: React.ReactNode, full = false) => (
+    <div className={full ? "sm:col-span-2" : ""}><span className="text-xs font-semibold text-muted">{s}</span>{el}</div>
+  );
+  const dir = lang === "ar" ? "rtl" : "ltr";
+
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" onClick={onClose}>
+      <form onSubmit={save} onClick={(e) => e.stopPropagation()} dir={dir} className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-cream p-6 shadow-2xl">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold">{ui.h}</h2>
+          <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full bg-white"><X size={16} /></button>
+        </div>
+        <p className="mt-2 text-xs text-muted">{ui.hint}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {L(ui.lang, <select className="field mt-1" value={lang} onChange={(e) => { setLang(e.target.value as "ar" | "fr" | "en"); setTr(null); }}>
+            <option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>)}
+          {L(ui.cat, <select className="field mt-1" value={category} onChange={(e) => setCategory(e.target.value)}>
+            {NEWS_CATS.map(([k, ar, fr]) => <option key={k} value={k}>{lang === "ar" ? ar : fr}</option>)}</select>)}
+          {L(ui.title + " *", <input required maxLength={300} dir="auto" className="field mt-1" value={title} onChange={(e) => { setTitle(e.target.value); setTr(null); }} />, true)}
+          {L(ui.text, <textarea rows={5} maxLength={1500} dir="auto" className="field mt-1" value={text} onChange={(e) => { setText(e.target.value); setTr(null); }} />, true)}
+          {L(ui.org, <input maxLength={80} dir="auto" className="field mt-1" value={organisme} onChange={(e) => setOrganisme(e.target.value)} placeholder="Douanes algériennes, ALGEX, CACI…" />)}
+          {L(ui.date, <input type="date" className="field mt-1" value={date} onChange={(e) => setDate(e.target.value)} />)}
+          {L(ui.link, <input type="url" dir="ltr" className="field mt-1" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" />, true)}
+        </div>
+        {!url.trim() && <p className="mt-2 text-xs font-semibold text-brand-dark">★ {ui.excl}</p>}
+
+        <div className="mt-4">
+          <button type="button" disabled={!title.trim() || !!busy} onClick={translate} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-ink/10 disabled:opacity-50">
+            {busy === "tr" ? <Loader2 size={15} className="animate-spin" /> : <Globe2 size={15} />}{ui.tr}
+          </button>
+        </div>
+        {tr && (
+          <div className="mt-3 grid gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink/5 sm:grid-cols-2">
+            <p className="text-xs font-bold text-muted sm:col-span-2">{ui.trs}</p>
+            {(["fr", "ar", "en"] as const).filter((l) => l !== lang).flatMap((l) => [
+              <div key={"t" + l} className="sm:col-span-2"><span className="text-[11px] font-semibold uppercase text-muted">{l} — {ui.title}</span>
+                <input dir={l === "ar" ? "rtl" : "ltr"} className="field mt-1" value={tr[`title_${l}`]} onChange={(e) => setTr({ ...tr, [`title_${l}`]: e.target.value })} /></div>,
+              text ? <div key={"s" + l} className="sm:col-span-2"><span className="text-[11px] font-semibold uppercase text-muted">{l} — {ui.text}</span>
+                <textarea rows={3} dir={l === "ar" ? "rtl" : "ltr"} className="field mt-1" value={tr[`summary_${l}`]} onChange={(e) => setTr({ ...tr, [`summary_${l}`]: e.target.value })} /></div> : null,
+            ])}
+          </div>
+        )}
+
+        <label className="mt-4 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 accent-[#c9a227]" />{ui.pub}</label>
+        {error && <p className="mt-3 text-sm font-medium text-red-600">{error}</p>}
+        <div className="mt-5 flex justify-end gap-2">
+          <button type="button" onClick={onClose} className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold ring-1 ring-ink/10">{ui.cancel}</button>
+          <button type="submit" disabled={!!busy || !title.trim()} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-gold-light disabled:opacity-60">
+            {busy ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}{ui.save}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 const LABELS: Record<string, string> = {
   exporter: "Exportateur", importer: "Acheteur étranger", partner: "Partenaire",
   export: "Export", import: "Import", market: "Nouveau marché", opportunity: "Opportunité", admin: "Administratif", other: "Autre",
@@ -525,7 +659,11 @@ function Dashboard({ email }: { email: string }) {
             </tbody>
           </table>
         </div>
-        {adding && FIELDS[tab] && (
+        {adding && tab === "news" && (
+          <NewsModal onClose={() => setAdding(false)}
+            onSaved={(row) => { setData((d) => ({ ...d, news: [row, ...(d.news || [])] })); setAdding(false); }} />
+        )}
+        {adding && tab !== "news" && FIELDS[tab] && (
           <AddModal tab={tab} label={conf.label} onClose={() => setAdding(false)}
             onSaved={(row) => { setData((d) => ({ ...d, [tab]: [row, ...(d[tab] || [])] })); setAdding(false); }} />
         )}
