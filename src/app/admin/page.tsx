@@ -484,9 +484,11 @@ function Dashboard({ email }: { email: string }) {
   const [q, setQ] = useState("");
   const [onlyPending, setOnlyPending] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
+    supabase.rpc("is_admin").then(({ data }) => setIsAdmin(data === true), () => setIsAdmin(null));
     const res = await Promise.all(TABS.map((t) =>
       supabase.from(t.table).select("*").order(t.key === "news" ? "bulletin_date" : t.key === "posts" ? "event_date" : t.key === "products" ? "sort" : "created_at", { ascending: t.key === "products" }).limit(1000)));
     const next: Partial<Record<TabKey, Row[]>> = {};
@@ -553,9 +555,14 @@ function Dashboard({ email }: { email: string }) {
       </header>
 
       <div className="mx-auto max-w-7xl px-4 py-6">
-        {!loading && privateCount === 0 && (
-          <div className="mb-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-            Aucune donnée visible. Si des inscriptions existent déjà, votre e-mail <b>{email}</b> n’est peut-être pas encore autorisé comme administrateur.
+        {isAdmin === false && (
+          <div className="mb-5 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+            L’e-mail <b>{email}</b> n’est pas administrateur. Ajoutez-le dans Supabase → Table Editor → <b>admin_emails</b> (exactement la même adresse), puis cliquez sur ↻.
+          </div>
+        )}
+        {isAdmin === true && !loading && privateCount === 0 && (
+          <div className="mb-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-800">
+            ✔ Vous êtes administrateur (<b>{email}</b>). La base est encore vide : les inscriptions apparaîtront ici dès qu’elles arrivent.
           </div>
         )}
         {err && <div className="mb-4 rounded-2xl bg-red-50 p-3 text-sm text-red-700">{err}</div>}
