@@ -615,12 +615,12 @@ function Dashboard({ email }: { email: string }) {
             </button>
           )}
           <button onClick={exportCSV} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-ink/10 hover:ring-brand"><Download size={15} />Excel (CSV)</button>
-          {FIELDS[tab] && (
-            {tab === "news" && (
+          {tab === "news" && (
               <button onClick={fetchNews} disabled={fetching} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-bold text-gold-light shadow disabled:opacity-60">
                 {fetching ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}News officielles (Google)
               </button>
             )}
+          {FIELDS[tab] && (
             <button onClick={() => setAdding(true)} className="inline-flex items-center gap-1.5 rounded-full gold-bg px-4 py-2 text-sm font-bold text-ink shadow"><Plus size={16} />Ajouter</button>
           )}
         </div>
