@@ -74,7 +74,7 @@ export function Bulletin() {
         )}
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {ORDER.map((sec) => {
+          {ORDER.filter((sec) => todays.some((n) => SECTION_OF[n.category] === sec)).map((sec) => {
             const list = todays.filter((n) => SECTION_OF[n.category] === sec);
             return (
               <Reveal key={sec}>

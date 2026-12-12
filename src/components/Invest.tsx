@@ -115,16 +115,14 @@ export function Invest() {
           </Reveal>
         </div>
 
-        {/* board */}
+        {/* board — shown only once there are published projects */}
+        {projects.length > 0 && (<>
         <Reveal delay={60}>
           <div className="mt-14 flex flex-wrap items-end justify-between gap-3">
             <h3 className="font-display text-2xl font-semibold">{v.board}</h3>
             <p className="inline-flex items-center gap-1.5 text-sm text-white/60"><Lock size={14} className="text-brand" />{v.anonymous}</p>
           </div>
         </Reveal>
-        {projects.length === 0 ? (
-          <Reveal><p className="glass mt-5 rounded-3xl p-6 text-white/70">{v.boardEmpty}</p></Reveal>
-        ) : (
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {projects.map((p) => {
               const I = DEAL_ICON[p.deal_type] || Layers;
@@ -142,7 +140,7 @@ export function Invest() {
               );
             })}
           </div>
-        )}
+        </>)}
 
         {/* forms */}
         <Reveal delay={60}>

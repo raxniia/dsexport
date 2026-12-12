@@ -4,7 +4,7 @@ import { NewsTicker } from "@/components/NewsTicker";
 import { Bulletin } from "@/components/Bulletin";
 import { Invest } from "@/components/Invest";
 import { Events } from "@/components/Events";
-import { FlagsBand, Hero, Journey, Marquee, Nav, ProductBand } from "@/components/Top";
+import { FlagsBand, Hero, Journey, Nav, ProductBand } from "@/components/Top";
 import { About, Assistant, Hub, Services } from "@/components/Middle";
 import { Booking, Contact, FloatingWA, Footer, Knowledge, Network, Tools, Updates } from "@/components/Bottom";
 
@@ -15,7 +15,6 @@ export default function Home() {
       <main>
         <Hero />
         <NewsTicker />
-        <Marquee />
         <ProductBand />
         <FlagsBand />
         <Network />

@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Said Dellioua — DS EXPORT | Accompagnement export & import",
+  title: "DS EXPORT — Said Dellioua | Accompagnement à l’export depuis l’Algérie",
   description:
-    "Your Gateway to International Trade. Said Dellioua (DS EXPORT) accompagne les entreprises algériennes à l’export et à l’import : assistant IA, outils, réseau d’affaires et consultations.",
+    "DS EXPORT (Said Dellioua) accompagne les entreprises algériennes à l’export : parcours en 12 étapes, lois et textes, actualités, assistant IA, outils et réseau d’affaires.",
   keywords: ["export Algérie", "import Algérie", "commerce extérieur", "DS EXPORT", "Said Dellioua", "Incoterms", "التصدير", "الاستيراد"],
   openGraph: {
     title: "Said Dellioua — DS EXPORT",

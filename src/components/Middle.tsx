@@ -4,6 +4,7 @@ import { ArrowUpRight, Bot, Send, Loader2, MessageCircle, CalendarDays, Check, I
 import { useLang } from "./LangProvider";
 import { Kicker, PillButton, Reveal, Section, Title } from "./ui";
 import { IMAGES, waLink } from "@/lib/site";
+import { STEPS } from "@/lib/journey";
 
 const SERVICE_IMGS = [IMAGES.ship, IMAGES.cranes, IMAGES.aerial, IMAGES.harbor, IMAGES.stacked];
 const SERVICE_ICONS = [Ship, PackageSearch, Compass, Handshake, Landmark];
@@ -208,7 +209,7 @@ export function Assistant() {
                 <span className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-ink bg-emerald-400" />
               </span>
               <div className="flex-1">
-                <p className="font-display font-semibold">DS EXPORT • AI Trade Assistant</p>
+                <p className="font-display font-semibold">DS EXPORT • {t.assistant.title}</p>
                 <p className="text-xs text-white/60">FR • العربية • EN</p>
               </div>
             </div>
@@ -256,31 +257,20 @@ export function Assistant() {
 }
 
 export function Hub() {
-  const { t, ask } = useLang();
-  const Col = ({ title, items, img, kind }: { title: string; items: string[][]; img: string; kind: "export" }) => (
-    <div className="glass-light overflow-hidden rounded-[28px]">
-      <div className="relative h-56 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-        <span className={`absolute bottom-4 start-5 rounded-full px-4 py-1.5 font-display text-sm font-bold tracking-[0.2em] gold-bg text-ink`}>{title}</span>
-      </div>
-      <div className="grid gap-2 p-4 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map(([h, d], i) => (
-          <button key={h} onClick={() => ask(`${title} — ${h} : ${d}`, kind)} className="group rounded-2xl bg-white p-4 text-start ring-1 ring-ink/5 transition duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-white">
-            <p className="flex items-center justify-between text-sm font-semibold"><span><span className="font-display text-brand">{String(i + 1).padStart(2, "0")}</span> {h}</span><ArrowUpRight size={14} className="text-brand opacity-0 transition group-hover:opacity-100" /></p>
-            <p className="mt-1 text-xs leading-relaxed text-muted group-hover:text-white/70">{d}</p>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+  const { t, lang } = useLang();
   return (
     <Section className="bg-soft">
-      <Reveal><Kicker>{t.hub.kicker}</Kicker><Title a={t.hub.title} /></Reveal>
-      <div className="mt-12">
-        <Reveal><Col title={t.hub.export} items={t.hub.exportItems} img={IMAGES.loaded} kind="export" /></Reveal>
-      </div>
+      <Reveal><Kicker>{t.nav.journey}</Kicker><Title a={t.hub.title} /></Reveal>
+      <ol className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <li key={i}>
+            <a href={`/exporter#etape-${i + 1}`} className="group flex h-full items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink/5 transition duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-white">
+              <span className="font-display text-sm font-bold text-brand">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-sm font-semibold leading-snug">{s.title[lang] ?? s.title.fr}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
       <div className="mt-8"><PillButton href="/exporter" variant="brand">{t.hub.more}</PillButton></div>
     </Section>
   );
