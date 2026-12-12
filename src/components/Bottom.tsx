@@ -287,7 +287,7 @@ export function Network() {
             </button>
           ))}
         </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+        <div className={`mt-6 grid gap-6 ${members.length >= 3 ? "lg:grid-cols-[1.3fr_1fr]" : ""}`}>
           <form onSubmit={submit} className="gold-border rounded-[28px] bg-cream p-6 text-ink sm:p-8">
             <p className="text-xl font-extrabold">{t.network.join} — <span className="text-brand">{kinds.find((k) => k.id === kind)!.txt[0]}</span></p>
             <div className="mt-4 flex gap-3 rounded-2xl border border-brand/40 bg-brand/10 p-4">
@@ -323,6 +323,7 @@ export function Network() {
               {status === "err" && <p className="flex items-center gap-1.5 text-sm font-semibold text-red-600"><X size={16} />{t.common.error}</p>}
             </div>
           </form>
+          {members.length >= 3 && (
           <div className="glass rounded-[28px] p-6 sm:p-8">
             <p className="flex items-center gap-2 font-bold"><Users size={18} className="text-brand" />{t.network.directory}</p>
             {members.length === 0 ? (
@@ -338,6 +339,7 @@ export function Network() {
               </ul>
             )}
           </div>
+          )}
         </div>
       </div>
     </section>

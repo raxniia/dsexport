@@ -9,7 +9,7 @@ const fr = {
     close: "Fermer",
   },
   flags: {
-    label: "🌍 Vers les marchés du monde",
+    label: "Vers les marchés du monde",
   },
   invest: {
     kicker: "Invest in Algeria",
@@ -51,7 +51,7 @@ const fr = {
     disclaimer: "DS EXPORT agit comme facilitateur de mise en relation. Ce n’est pas un conseil financier ou juridique : vérifiez toujours le cadre légal auprès de l’AAPI et d’un avocat.",
   },
   bulletin: {
-    title: "⚡ Bulletin export & import en Algérie",
+    title: "Bulletin export & import en Algérie",
     sub: "Mis à jour chaque jour : lois, procédures, organismes et marchés — avec le lien vers chaque source.",
     sections: { loi: "⚖️ Lois et réglementation", procedure: "📋 Procédures et documents", institution: "🏛️ Organismes et institutions", marche: "📊 Chiffres, marchés et événements" },
     official: "Source officielle",
@@ -75,7 +75,7 @@ const fr = {
     interest: "Bonjour, je suis intéressé(e) par ce produit algérien :",
     items: [["🌴","Dattes Deglet Nour"],["🫒","Huile d’olive"],["🍊","Agrumes"],["🍯","Miel naturel"],["🍝","Couscous & pâtes"],["🥫","Conserves de tomate"],["💧","Eaux minérales"],["🍪","Biscuiterie & confiserie"],["🧱","Ciment & matériaux"],["🏺","Céramique & poterie"],["🧶","Tapis & artisanat"],["🔌","Électroménager"]],
   },
-  nav: { home: "Accueil", bulletin: "Bulletin", invest: "Investir", events: "Événements", services: "Services", assistant: "Assistant IA", tools: "Outils", knowledge: "Savoir", network: "Réseau", contact: "Contact", cta: "Prendre RDV" },
+  nav: { home: "Accueil", bulletin: "Bulletin", invest: "Investir", events: "Événements", services: "Services", assistant: "Assistant IA", tools: "Outils", knowledge: "Savoir", network: "Réseau", contact: "Contact", cta: "Prendre RDV", journey: "Exporter pas à pas", laws: "Lois et textes" },
   hero: {
     hello: "Commerce extérieur",
     iam: "Je suis",
@@ -119,8 +119,8 @@ const fr = {
   about: {
     kicker: "À propos",
     title1: "Qui est",
-    lead: "M. Said Dellioua est exportateur, vice-président de la Fédération nationale des producteurs et exportateurs algériens et conseiller du secrétaire général de l’Union générale des commerçants et artisans algériens (UGCAA), chargé du commerce extérieur.",
-    titles: ["Exportateur — DS EXPORT", "Vice-président de la Fédération nationale des producteurs et exportateurs algériens", "Conseiller du secrétaire général de l’UGCAA, chargé du commerce extérieur"],
+    lead: "M. Said Dellioua est exportateur, fondateur de DS EXPORT et vice-président de la Fédération nationale des producteurs et exportateurs algériens.",
+    titles: ["Exportateur — DS EXPORT", "Vice-président de la Fédération nationale des producteurs et exportateurs algériens"],
     body: "L’objectif : rendre le commerce extérieur plus simple et plus accessible. Comprendre par où commencer, quels documents préparer, comment choisir un marché et comment entrer en contact avec les bons partenaires.",
     points: ["Accompagnement export", "Orientation sur les procédures", "Mise en relation B2B", "Français • العربية • English"],
     cta: "Discuter sur WhatsApp",
@@ -140,6 +140,7 @@ const fr = {
   hub: {
     kicker: "Export Hub",
     title: "L’essentiel, étape par étape",
+    more: "Voir le parcours complet en 12 étapes",
     export: "EXPORT",
     import: "IMPORT",
     exportItems: [
@@ -200,7 +201,7 @@ const fr = {
     kicker: "Business Network",
     title: "Rejoignez le réseau des opérateurs économiques",
     sub: "Producteurs, exportateurs, artisans et acheteurs étrangers : inscrivez votre entreprise gratuitement et faites partie de la communauté DS EXPORT.",
-    benefits: ["🌍 Visibilité de vos produits à l’international", "🤝 Mise en relation avec des acheteurs et partenaires", "⚡ Bulletin export, opportunités et salons en priorité", "🎯 Accompagnement personnalisé par un expert"],
+    benefits: ["Visibilité de vos produits à l’international", "Mise en relation avec des acheteurs et partenaires", "Bulletin export, opportunités et salons en priorité", "Accompagnement personnalisé par un expert"],
     free: "Inscription gratuite",
     exporter: ["Exportateurs algériens", "Présentez votre activité et vos produits."],
     importer: ["Acheteurs étrangers", "Vous cherchez des produits algériens ? Décrivez vos besoins."],
@@ -262,7 +263,7 @@ const en: Dict = {
     close: "Close",
   },
   flags: {
-    label: "🌍 To markets worldwide",
+    label: "To markets worldwide",
   },
   invest: {
     kicker: "Invest in Algeria",
@@ -304,7 +305,7 @@ const en: Dict = {
     disclaimer: "DS EXPORT acts as an introduction facilitator. This is not financial or legal advice: always check the legal framework with AAPI and a lawyer.",
   },
   bulletin: {
-    title: "⚡ Algeria export & import bulletin",
+    title: "Algeria export & import bulletin",
     sub: "Updated every day: laws, procedures, institutions and markets — with a link to each source.",
     sections: { loi: "⚖️ Laws and regulations", procedure: "📋 Procedures and documents", institution: "🏛️ Bodies and institutions", marche: "📊 Figures, markets and events" },
     official: "Official source",
@@ -328,7 +329,7 @@ const en: Dict = {
     interest: "Hello, I am interested in this Algerian product:",
     items: [["🌴","Deglet Nour dates"],["🫒","Olive oil"],["🍊","Citrus fruits"],["🍯","Natural honey"],["🍝","Couscous & pasta"],["🥫","Tomato preserves"],["💧","Mineral water"],["🍪","Biscuits & confectionery"],["🧱","Cement & materials"],["🏺","Ceramics & pottery"],["🧶","Carpets & crafts"],["🔌","Home appliances"]],
   },
-  nav: { home: "Home", bulletin: "Bulletin", invest: "Invest", events: "Events", services: "Services", assistant: "AI Assistant", tools: "Tools", knowledge: "Knowledge", network: "Network", contact: "Contact", cta: "Book a call" },
+  nav: { home: "Home", bulletin: "Bulletin", invest: "Invest", events: "Events", services: "Services", assistant: "AI Assistant", tools: "Tools", knowledge: "Knowledge", network: "Network", contact: "Contact", cta: "Book a call", journey: "Export step by step", laws: "Laws & texts" },
   hero: {
     hello: "International trade",
     iam: "I’m",
@@ -372,8 +373,8 @@ const en: Dict = {
   about: {
     kicker: "About me",
     title1: "Who is",
-    lead: "Mr. Said Dellioua is an exporter, Vice-President of the National Federation of Algerian Producers and Exporters, and Advisor to the Secretary General of the General Union of Algerian Traders and Craftsmen (UGCAA), in charge of foreign trade.",
-    titles: ["Exporter — DS EXPORT", "Vice-President of the National Federation of Algerian Producers and Exporters", "Advisor to the Secretary General of UGCAA, in charge of foreign trade"],
+    lead: "Mr. Said Dellioua is an exporter, founder of DS EXPORT and Vice-President of the National Federation of Algerian Producers and Exporters.",
+    titles: ["Exporter — DS EXPORT", "Vice-President of the National Federation of Algerian Producers and Exporters"],
     body: "The goal: make international trade simpler and more accessible — knowing where to start, which documents to prepare, how to choose a market and how to reach the right partners.",
     points: ["Export support", "Procedure guidance", "B2B matchmaking", "Français • العربية • English"],
     cta: "Chat on WhatsApp",
@@ -393,6 +394,7 @@ const en: Dict = {
   hub: {
     kicker: "Export Hub",
     title: "The essentials, step by step",
+    more: "See the full 12-step journey",
     export: "EXPORT",
     import: "IMPORT",
     exportItems: [
@@ -453,7 +455,7 @@ const en: Dict = {
     kicker: "Business Network",
     title: "Join the network of economic operators",
     sub: "Producers, exporters, craftsmen and foreign buyers: register your company for free and join the DS EXPORT community.",
-    benefits: ["🌍 International visibility for your products", "🤝 Introductions to buyers and partners", "⚡ Priority access to the export bulletin, opportunities and fairs", "🎯 Personalised support from an expert"],
+    benefits: ["International visibility for your products", "Introductions to buyers and partners", "Priority access to the export bulletin, opportunities and fairs", "Personalised support from an expert"],
     free: "Free registration",
     exporter: ["Algerian exporters", "Showcase your business and products."],
     importer: ["Foreign buyers", "Looking for Algerian products? Describe your needs."],
@@ -513,7 +515,7 @@ const ar: Dict = {
     close: "إغلاق",
   },
   flags: {
-    label: "🌍 نحو أسواق العالم",
+    label: "نحو أسواق العالم",
   },
   invest: {
     kicker: "استثمر في الجزائر",
@@ -555,7 +557,7 @@ const ar: Dict = {
     disclaimer: "تعمل DS EXPORT كوسيط للربط فقط. هذه ليست استشارة مالية أو قانونية: تحقق دائمًا من الإطار القانوني لدى AAPI ومحامٍ.",
   },
   bulletin: {
-    title: "⚡ نشرة التصدير والاستيراد في الجزائر",
+    title: "نشرة التصدير والاستيراد في الجزائر",
     sub: "تُحدَّث يوميًا: القوانين، الإجراءات، الهيئات والأسواق — مع رابط كل مصدر.",
     sections: { loi: "⚖️ القوانين والتنظيمات", procedure: "📋 الإجراءات والوثائق المطلوبة", institution: "🏛️ الهيئات والمؤسسات", marche: "📊 أرقام وأسواق وفعاليات" },
     official: "مصدر رسمي",
@@ -579,7 +581,7 @@ const ar: Dict = {
     interest: "السلام عليكم، أنا مهتم بهذا المنتج الجزائري:",
     items: [["🌴","تمور دقلة نور"],["🫒","زيت الزيتون"],["🍊","الحمضيات"],["🍯","العسل الطبيعي"],["🍝","الكسكسي والعجائن"],["🥫","مصبرات الطماطم"],["💧","المياه المعدنية"],["🍪","البسكويت والحلويات"],["🧱","الإسمنت ومواد البناء"],["🏺","الخزف والفخار"],["🧶","الزرابي والصناعة التقليدية"],["🔌","الأجهزة الكهرومنزلية"]],
   },
-  nav: { home: "الرئيسية", bulletin: "النشرة", invest: "استثمر", events: "الفعاليات", services: "الخدمات", assistant: "المساعد الذكي", tools: "الأدوات", knowledge: "المعرفة", network: "الشبكة", contact: "اتصل بنا", cta: "احجز موعدًا" },
+  nav: { home: "الرئيسية", bulletin: "النشرة", invest: "استثمر", events: "الفعاليات", services: "الخدمات", assistant: "المساعد الذكي", tools: "الأدوات", knowledge: "المعرفة", network: "الشبكة", contact: "اتصل بنا", cta: "احجز موعدًا", journey: "التصدير خطوة بخطوة", laws: "القوانين والنصوص" },
   hero: {
     hello: "التجارة الخارجية",
     iam: "أنا",
@@ -623,8 +625,8 @@ const ar: Dict = {
   about: {
     kicker: "من أنا",
     title1: "من هو",
-    lead: "السيد دليوة السعيد مصدّر، ونائب الفدرالية الوطنية للمنتجين والمصدرين الجزائريين، ومستشار الأمين العام للاتحاد العام للتجار والحرفيين الجزائريين مكلّف بالتجارة الخارجية.",
-    titles: ["مصدّر — DS EXPORT", "نائب الفدرالية الوطنية للمنتجين والمصدرين الجزائريين", "مستشار الأمين العام للاتحاد العام للتجار والحرفيين الجزائريين مكلّف بالتجارة الخارجية"],
+    lead: "السيد دليوة السعيد مصدّر، مؤسس DS EXPORT ونائب الفدرالية الوطنية للمنتجين والمصدرين الجزائريين.",
+    titles: ["مصدّر — DS EXPORT", "نائب الفدرالية الوطنية للمنتجين والمصدرين الجزائريين"],
     body: "الهدف: جعل التجارة الخارجية أبسط وفي متناول الجميع — معرفة من أين تبدأ، ما الوثائق المطلوبة، كيف تختار السوق وكيف تصل إلى الشركاء المناسبين.",
     points: ["مرافقة التصدير", "توجيه في الإجراءات", "ربط علاقات B2B", "Français • العربية • English"],
     cta: "تواصل عبر واتساب",
@@ -644,6 +646,7 @@ const ar: Dict = {
   hub: {
     kicker: "مركز التصدير",
     title: "الأساسيات خطوة بخطوة",
+    more: "اطّلع على المسار الكامل في 12 خطوة",
     export: "التصدير",
     import: "الاستيراد",
     exportItems: [
@@ -704,7 +707,7 @@ const ar: Dict = {
     kicker: "شبكة الأعمال",
     title: "انضم إلى شبكة المتعاملين الاقتصاديين",
     sub: "منتجون، مصدّرون، حرفيون ومشترون أجانب: سجّل مؤسستك مجانًا وكن جزءًا من مجتمع DS EXPORT.",
-    benefits: ["🌍 التعريف بمنتجاتك على المستوى الدولي", "🤝 ربطك بالمشترين والشركاء", "⚡ أولوية في نشرة التصدير والفرص والمعارض", "🎯 مرافقة شخصية من خبير"],
+    benefits: ["التعريف بمنتجاتك على المستوى الدولي", "ربطك بالمشترين والشركاء", "أولوية في نشرة التصدير والفرص والمعارض", "مرافقة شخصية من خبير"],
     free: "التسجيل مجاني",
     exporter: ["المصدرون الجزائريون", "قدّم نشاطك ومنتجاتك."],
     importer: ["المشترون الأجانب", "تبحث عن منتجات جزائرية؟ صف احتياجاتك."],

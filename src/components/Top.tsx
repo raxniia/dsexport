@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X, MessageCircle, Phone, MapPin, Globe2, Ship, PackageSearch, Handshake, FileSearch, Compass, Bot, Megaphone } from "lucide-react";
 import { useLang } from "./LangProvider";
@@ -23,18 +24,18 @@ export function Nav() {
     return () => window.removeEventListener("scroll", f);
   }, []);
   const links = [
-    ["#home", t.nav.home], ["#bulletin", t.nav.bulletin], ["#invest", t.nav.invest], ["#services", t.nav.services], ["#assistant", t.nav.assistant],
-    ["#events", t.nav.events], ["#knowledge", t.nav.knowledge], ["#network", t.nav.network], ["#contact", t.nav.contact],
+    ["/", t.nav.home], ["/exporter", t.nav.journey], ["/textes", t.nav.laws], ["/#bulletin", t.nav.bulletin], ["/#services", t.nav.services],
+    ["/#network", t.nav.network], ["/#assistant", t.nav.assistant], ["/#contact", t.nav.contact],
   ];
   const dark = !scrolled && !open;
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
       <nav className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3 py-2.5 transition-all duration-500 ${dark ? "glass" : "glass-light"}`}>
-        <a href="#home" className="flex items-center gap-2.5 ps-1">
+        <Link href="/" className="flex items-center gap-2.5 ps-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/icon-round.png" alt="" width={44} height={44} className="h-11 w-11 rounded-full shadow-md" />
           <span className={`font-display text-lg font-bold tracking-wide ${dark ? "text-white" : "text-ink"}`}>DS <span className="gold-text">EXPORT</span></span>
-        </a>
+        </Link>
         <ul className={`hidden items-center gap-6 text-[13px] font-medium lg:flex ${dark ? "text-white/85" : "text-ink/80"}`}>
           {links.map(([h, l]) => <li key={h}><a href={h} className="relative transition-colors hover:text-brand after:absolute after:-bottom-1 after:start-0 after:h-px after:w-0 after:bg-brand after:transition-all hover:after:w-full">{l}</a></li>)}
         </ul>
@@ -45,7 +46,7 @@ export function Nav() {
                 className={`rounded-full px-2.5 py-1.5 transition-colors ${lang === l.id ? "gold-bg text-ink" : dark ? "text-white/70 hover:text-white" : "text-muted hover:text-ink"}`}>{l.label}</button>
             ))}
           </div>
-          <a href="#booking" className="hidden rounded-full gold-bg px-5 py-2.5 text-[13px] font-semibold text-ink shine sm:inline-block">{t.nav.cta}</a>
+          <Link href="/#booking" className="hidden rounded-full gold-bg px-5 py-2.5 text-[13px] font-semibold text-ink shine sm:inline-block">{t.nav.cta}</Link>
           <button className={`grid h-10 w-10 place-items-center rounded-full lg:hidden ${dark ? "bg-white/10 text-white" : "bg-ink/5"}`} onClick={() => setOpen(!open)} aria-label="menu">
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -54,7 +55,7 @@ export function Nav() {
       {open && (
         <div className="glass-light mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden">
           {links.map(([h, l]) => <a key={h} href={h} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 font-medium hover:bg-white">{l}</a>)}
-          <a href="#booking" onClick={() => setOpen(false)} className="mt-2 block rounded-full gold-bg px-4 py-3 text-center font-semibold text-ink">{t.nav.cta}</a>
+          <Link href="/#booking" onClick={() => setOpen(false)} className="mt-2 block rounded-full gold-bg px-4 py-3 text-center font-semibold text-ink">{t.nav.cta}</Link>
         </div>
       )}
     </header>

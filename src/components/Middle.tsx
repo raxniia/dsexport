@@ -281,6 +281,7 @@ export function Hub() {
       <div className="mt-12">
         <Reveal><Col title={t.hub.export} items={t.hub.exportItems} img={IMAGES.loaded} kind="export" /></Reveal>
       </div>
+      <div className="mt-8"><PillButton href="/exporter" variant="brand">{t.hub.more}</PillButton></div>
     </Section>
   );
 }
