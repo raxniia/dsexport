@@ -1,4 +1,6 @@
 "use client";
+import { CONSENT } from "@/lib/legal";
+import { Consent } from "./ui";
 import { useEffect, useState } from "react";
 import { Handshake, Factory, PieChart, Truck, Sprout, Layers, Check, X, Lock, ExternalLink, MapPin, Globe2, Briefcase, MessageCircle } from "lucide-react";
 import { useLang } from "./LangProvider";
@@ -192,6 +194,7 @@ export function Invest() {
               </div>
             )}
 
+            <Consent lang={lang} text={CONSENT[lang].text} link={CONSENT[lang].link} />
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <PillButton type="submit" variant="dark" disabled={status === "sending"}>{status === "sending" ? t.common.sending : v.submit}</PillButton>
               {status === "ok" && <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-700"><Check size={16} />{tab === "investor" ? v.okInvestor : v.okProject}</p>}

@@ -1,4 +1,6 @@
 "use client";
+import { CONSENT, FOOTER_LEGAL } from "@/lib/legal";
+import { Consent } from "./ui";
 import { useEffect, useState } from "react";
 import { Gauge, Scale, ClipboardList, Check, X, ArrowUpRight, Phone, MapPin, Globe2, MessageCircle, Building2, Truck, Users, ExternalLink, Loader2, Printer } from "lucide-react";
 import { useLang } from "./LangProvider";
@@ -227,7 +229,7 @@ export function Updates() {
 type Member = { id: string; kind: string; company: string; country: string | null; sector: string | null; products: string | null };
 
 export function Network() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [kind, setKind] = useState<"exporter" | "importer" | "partner">("exporter");
   const [form, setForm] = useState({ company: "", contact_name: "", email: "", phone: "", country: "", sector: "", products: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
@@ -306,6 +308,7 @@ export function Network() {
               <input maxLength={120} className="field" placeholder={t.network.sector} {...f("sector")} />
               <textarea rows={3} maxLength={1000} className="field sm:col-span-2" placeholder={t.network.products} {...f("products")} />
             </div>
+            <Consent lang={lang} text={CONSENT[lang].text} link={CONSENT[lang].link} />
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <PillButton type="submit" variant="dark" disabled={status === "sending"}>{status === "sending" ? t.common.sending : t.network.submit}</PillButton>
               {status === "idle" && <p className="text-xs font-semibold text-muted">{t.network.priorityHint}</p>}
@@ -415,11 +418,12 @@ ${form.message ? `• ${form.message}` : ""}`;
                 <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600"><MessageCircle size={16} />{t.booking.wa}</a>
               </div>
             ) : (
-              <div className="flex flex-wrap items-center gap-3">
+              <><Consent lang={lang} text={CONSENT[lang].text} link={CONSENT[lang].link} />
+              <div className="mt-3 flex flex-wrap items-center gap-3">
                 <PillButton type="submit" variant="brand" disabled={status === "sending"}>{status === "sending" ? t.common.sending : t.booking.submit}</PillButton>
                 {status === "sending" && <Loader2 className="animate-spin text-brand" size={18} />}
                 {status === "err" && <p className="text-sm font-semibold text-red-600">{t.common.error}</p>}
-              </div>
+              </div></>
             )}
           </div>
         </form>
@@ -463,13 +467,18 @@ export function Contact() {
 }
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <footer className="navy-mesh border-t border-brand/30 px-4 pb-24 pt-16 text-white sm:px-6">
       <div className="mx-auto max-w-6xl">
         <p className="text-4xl font-extrabold tracking-tight sm:text-6xl"><span className="gold-text">{t.hero.gateway}</span></p>
         <div className="mt-10 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row">
           <p>© {new Date().getFullYear()} DS EXPORT — Said Dellioua. {t.footer.rights}</p>
+          <p className="flex flex-wrap gap-4">
+            <a href="/conditions" className="hover:text-white">{FOOTER_LEGAL[lang].terms}</a>
+            <a href="/confidentialite" className="hover:text-white">{FOOTER_LEGAL[lang].privacy}</a>
+            <a href="/mentions-legales" className="hover:text-white">{FOOTER_LEGAL[lang].notice}</a>
+          </p>
           <p className="font-semibold text-white/80">{t.footer.tagline}</p>
         </div>
       </div>

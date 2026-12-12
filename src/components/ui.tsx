@@ -72,3 +72,12 @@ export function Section({ id, children, className = "", reveal }: { id?: string;
     </section>
   );
 }
+
+export function Consent({ lang, text, link }: { lang: string; text: string; link: string }) {
+  return (
+    <label className="mt-4 flex items-start gap-2.5 text-xs leading-relaxed text-muted" lang={lang}>
+      <input type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#c9a227]" />
+      <span>{text} <a href="/confidentialite" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-dark underline">{link}</a>.</span>
+    </label>
+  );
+}
