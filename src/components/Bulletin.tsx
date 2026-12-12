@@ -14,9 +14,9 @@ const SECTION_OF: Record<NewsItem["category"], SectionKey> = {
 };
 const ORDER: SectionKey[] = ["loi", "procedure", "institution", "marche"];
 
-export function Bulletin() {
+export function Bulletin({ initial }: { initial?: NewsItem[] }) {
   const { t, lang } = useLang();
-  const [items, setItems] = useState<NewsItem[]>(SEED_NEWS.map((n) => ({ ...n, bulletin_date: n.bulletin_date || n.published_at })));
+  const [items, setItems] = useState<NewsItem[]>((initial && initial.length ? initial : SEED_NEWS).map((n) => ({ ...n, bulletin_date: n.bulletin_date || n.published_at })));
   const [day, setDay] = useState<string | null>(null);
 
   useEffect(() => {

@@ -15,9 +15,9 @@ const CAT_STYLE: Record<NewsItem["category"], string> = {
   actualite: "bg-white/90 text-ink",
 };
 
-export function NewsTicker() {
+export function NewsTicker({ initial }: { initial?: NewsItem[] }) {
   const { t, lang } = useLang();
-  const [news, setNews] = useState<NewsItem[]>(SEED_NEWS);
+  const [news, setNews] = useState<NewsItem[]>(initial && initial.length ? initial : SEED_NEWS);
 
   useEffect(() => {
     supabase

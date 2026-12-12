@@ -1,39 +1,26 @@
-"use client";
-import { LangProvider } from "@/components/LangProvider";
-import { NewsTicker } from "@/components/NewsTicker";
-import { Bulletin } from "@/components/Bulletin";
-import { Invest } from "@/components/Invest";
-import { Events } from "@/components/Events";
-import { FlagsBand, Hero, Journey, Nav, ProductBand } from "@/components/Top";
-import { About, Assistant, Hub, Services } from "@/components/Middle";
-import { Booking, Contact, FloatingWA, Footer, Knowledge, Network, Tools, Updates } from "@/components/Bottom";
+import HomeClient from "@/components/HomeClient";
+import { SEED_NEWS, type NewsItem } from "@/lib/news";
 
-export default function Home() {
-  return (
-    <LangProvider>
-      <Nav />
-      <main>
-        <Hero />
-        <NewsTicker />
-        <ProductBand />
-        <FlagsBand />
-        <Network />
-        <Journey />
-        <Bulletin />
-        <Invest />
-        <Services />
-        <About />
-        <Events />
-        <Assistant />
-        <Hub />
-        <Tools />
-        <Knowledge />
-        <Updates />
-        <Booking />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingWA />
-    </LangProvider>
-  );
+// Les actualités sont lues côté serveur (rafraîchies toutes les heures) pour que la page
+// envoyée aux visiteurs et à Google contienne déjà le dernier bulletin.
+export const revalidate = 3600;
+
+const SB_URL = "https://tussqnweiyhxusudhbrm.supabase.co";
+const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_lQbaxEDCONNT4earmFZ3cg_Squ1nz0c";
+const FIELDS = "id,bulletin_date,published_at,organisme,category,title_fr,title_ar,title_en,summary_fr,summary_ar,summary_en,source_label,url,is_official";
+
+async function latestNews(): Promise<NewsItem[]> {
+  try {
+    const url = `${SB_URL}/rest/v1/trade_news?select=${FIELDS}&published=eq.true&order=bulletin_date.desc,published_at.desc&limit=120`;
+    const res = await fetch(url, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }, next: { revalidate: 3600 } });
+    if (!res.ok) return SEED_NEWS;
+    const data = (await res.json()) as NewsItem[];
+    return Array.isArray(data) && data.length ? data : SEED_NEWS;
+  } catch {
+    return SEED_NEWS;
+  }
+}
+
+export default async function Home() {
+  return <HomeClient initialNews={await latestNews()} />;
 }
