@@ -75,7 +75,7 @@ const fr = {
     interest: "Bonjour, je suis intéressé(e) par ce produit algérien :",
     items: [["🌴","Dattes Deglet Nour"],["🫒","Huile d’olive"],["🍊","Agrumes"],["🍯","Miel naturel"],["🍝","Couscous & pâtes"],["🥫","Conserves de tomate"],["💧","Eaux minérales"],["🍪","Biscuiterie & confiserie"],["🧱","Ciment & matériaux"],["🏺","Céramique & poterie"],["🧶","Tapis & artisanat"],["🔌","Électroménager"]],
   },
-  nav: { home: "Accueil", bulletin: "Bulletin", invest: "Investir", events: "Événements", services: "Services", assistant: "Assistant IA", tools: "Outils", knowledge: "Savoir", network: "Réseau", contact: "Contact", cta: "Prendre rendez-vous", journey: "Exporter pas à pas", laws: "Lois et textes" },
+  nav: { home: "Accueil", bulletin: "Bulletin", invest: "Investir", events: "Événements", services: "Services", assistant: "Assistant IA", tools: "Outils", knowledge: "Savoir", network: "Réseau", contact: "Contact", cta: "Prendre rendez-vous", journey: "Exporter pas à pas", laws: "Lois et textes", bureau: "Bureau d’affaires" },
   hero: {
     hello: "Commerce extérieur",
     iam: "Je suis",
@@ -329,7 +329,7 @@ const en: Dict = {
     interest: "Hello, I am interested in this Algerian product:",
     items: [["🌴","Deglet Nour dates"],["🫒","Olive oil"],["🍊","Citrus fruits"],["🍯","Natural honey"],["🍝","Couscous & pasta"],["🥫","Tomato preserves"],["💧","Mineral water"],["🍪","Biscuits & confectionery"],["🧱","Cement & materials"],["🏺","Ceramics & pottery"],["🧶","Carpets & crafts"],["🔌","Home appliances"]],
   },
-  nav: { home: "Home", bulletin: "Bulletin", invest: "Invest", events: "Events", services: "Services", assistant: "AI Assistant", tools: "Tools", knowledge: "Knowledge", network: "Network", contact: "Contact", cta: "Book an appointment", journey: "Export step by step", laws: "Laws & texts" },
+  nav: { home: "Home", bulletin: "Bulletin", invest: "Invest", events: "Events", services: "Services", assistant: "AI Assistant", tools: "Tools", knowledge: "Knowledge", network: "Network", contact: "Contact", cta: "Book an appointment", journey: "Export step by step", laws: "Laws & texts", bureau: "Business office" },
   hero: {
     hello: "International trade",
     iam: "I’m",
@@ -581,7 +581,7 @@ const ar: Dict = {
     interest: "السلام عليكم، أنا مهتم بهذا المنتج الجزائري:",
     items: [["🌴","تمور دقلة نور"],["🫒","زيت الزيتون"],["🍊","الحمضيات"],["🍯","العسل الطبيعي"],["🍝","الكسكسي والعجائن"],["🥫","مصبرات الطماطم"],["💧","المياه المعدنية"],["🍪","البسكويت والحلويات"],["🧱","الإسمنت ومواد البناء"],["🏺","الخزف والفخار"],["🧶","الزرابي والصناعة التقليدية"],["🔌","الأجهزة الكهرومنزلية"]],
   },
-  nav: { home: "الرئيسية", bulletin: "النشرة", invest: "استثمر", events: "الفعاليات", services: "الخدمات", assistant: "المساعد الذكي", tools: "الأدوات", knowledge: "المعرفة", network: "الشبكة", contact: "اتصل بنا", cta: "احجز موعدًا", journey: "التصدير خطوة بخطوة", laws: "القوانين والنصوص" },
+  nav: { home: "الرئيسية", bulletin: "النشرة", invest: "استثمر", events: "الفعاليات", services: "الخدمات", assistant: "المساعد الذكي", tools: "الأدوات", knowledge: "المعرفة", network: "الشبكة", contact: "اتصل بنا", cta: "احجز موعدًا", journey: "التصدير خطوة بخطوة", laws: "القوانين والنصوص", bureau: "مكتب الأعمال" },
   hero: {
     hello: "التجارة الخارجية",
     iam: "أنا",

@@ -24,7 +24,7 @@ export function Nav() {
     return () => window.removeEventListener("scroll", f);
   }, []);
   const links = [
-    ["/", t.nav.home], ["/exporter", t.nav.journey], ["/textes", t.nav.laws], ["/#bulletin", t.nav.bulletin], ["/#services", t.nav.services],
+    ["/", t.nav.home], ["/exporter", t.nav.journey], ["/textes", t.nav.laws], ["/#bulletin", t.nav.bulletin], ["/#services", t.nav.services], ["/bureau-affaires", t.nav.bureau],
     ["/#network", t.nav.network], ["/#assistant", t.nav.assistant], ["/#contact", t.nav.contact],
   ];
   const dark = !scrolled && !open;
